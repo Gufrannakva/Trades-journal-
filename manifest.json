@@ -1,0 +1,9 @@
+{
+  "name": "Edge Journal",
+  "short_name": "Edge Journal",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090e16",
+  "theme_color": "#090e16",
+  "description": "Simple offline trading journal"
+}
