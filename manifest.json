@@ -1,9 +1,9 @@
 {
-  "name": "Edge Journal",
-  "short_name": "Edge Journal",
-  "start_url": "./",
+  "name": "MT5 PRO \u2013 Trading & Journal Terminal",
+  "short_name": "MT5 PRO",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090e16",
-  "theme_color": "#090e16",
-  "description": "Simple offline trading journal"
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": []
 }

@@ -1,49 +1,151 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b111a"><link rel="manifest" href="manifest.json"><title>Edge Journal</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.json">
+<title>MT5 PRO – Trading & Journal Terminal</title>
 <style>
-:root{color-scheme:dark;--bg:#090e16;--p:#111b26;--p2:#1b2938;--line:#293948;--muted:#91a0b1;--txt:#e8eef6;--blue:#789cff;--green:#24c49a;--red:#ff6e7d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:18px 13px 65px}.top,.head,.trade{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:19px;font-weight:850;letter-spacing:1px}.logo span{color:var(--blue)}.muted,label,.small{color:var(--muted)}.small{font-size:11px}.tag{border:1px solid var(--line);border-radius:30px;padding:7px 10px;font-size:11px;color:var(--muted)}.nav{display:flex;gap:8px;margin:20px 0 15px}.btn,.nav button{background:var(--p);border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--txt)}.nav button.active{background:#1c2b3d;border-color:#58729a}.primary{background:var(--blue)!important;color:#071326!important;border:0!important;font-weight:750}.panel,.stat{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat label{font-size:11px}.stat strong{display:block;font-size:22px;margin-top:6px}.positive{color:var(--green)}.negative{color:var(--red)}.head{margin:17px 0 13px}.head h2{font-size:17px;margin:0}.formpanel{width:min(100%,900px);margin:12px auto}.formhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.formhead h2{margin:0;font-size:18px}.section{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}.section:first-of-type{border:0;margin-top:0;padding-top:0}.sectitle{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:800;margin-bottom:14px}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{min-width:0}.field label{display:block;font-size:12px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;min-width:0;background:#101a25;border:1px solid #2a3948;border-radius:8px;padding:11px;color:var(--txt)}.field textarea{min-height:92px;resize:vertical}.span2{grid-column:span 2}.span4{grid-column:1/-1}.direction{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;height:42px}.direction button{flex:1;background:transparent;border:0;color:var(--txt)}.direction .sel{background:var(--blue);color:#071326;font-weight:bold}.hint{background:var(--p2);border-radius:7px;padding:11px;margin-top:10px;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:transparent;color:#c0cad5;border-radius:30px;padding:7px 11px;font-size:12px}.chip.on{background:#3b202b;border-color:#d16e7d;color:#ffb0ba}.chip.disc.on{background:#103b35;border-color:#168c71;color:var(--green)}.upload{border:1px dashed #3b4c5d;border-radius:9px;padding:18px;text-align:center;color:var(--muted)}.upload input{display:none}.previews{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.preview{width:100px;height:85px;position:relative}.preview img{width:100%;height:100%;object-fit:cover;border-radius:7px}.preview button{position:absolute;right:-6px;top:-7px;border:0;border-radius:50%;background:#71323d;color:white}.actions{display:flex;gap:9px;margin-top:18px}.hidden{display:none!important}.trade{padding:13px 0;border-bottom:1px solid var(--line)}.trade:last-child{border:0}.trade strong{display:block}.trade small{color:var(--muted)}.filters{display:flex;gap:8px;margin-bottom:12px}.filters select{background:var(--p);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;flex:1}.empty{text-align:center;padding:28px;color:var(--muted)}.thumbs{display:flex;gap:5px;margin-top:6px}.thumbs img{width:46px;height:36px;object-fit:cover;border-radius:5px}.footer{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px}.modal{position:fixed;inset:0;background:#000b;z-index:5;overflow:auto;padding:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c3d37;padding:10px 16px;border-radius:9px;z-index:9}@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:14px 10px}.panel{padding:14px}}@media(max-width:390px){.fields{grid-template-columns:1fr}.span2{grid-column:span 1}}
-</style></head><body><main class="wrap">
-<header class="top"><div><div class="logo">EDGE <span>JOURNAL</span></div><div class="small">Simple trading journal · saved on this device</div></div><span class="tag">USD ($) · OFFLINE READY</span></header>
-<nav class="nav"><button class="active" data-view="dash">Dashboard</button><button data-view="history">Trade history</button></nav>
-<section id="dash"><div class="stats"><div class="stat"><label>Net P&L</label><strong id="net">$0.00</strong></div><div class="stat"><label>Win rate</label><strong id="win">0%</strong></div><div class="stat"><label>Total trades</label><strong id="count">0</strong></div><div class="stat"><label>Profit factor</label><strong id="pf">—</strong></div></div><div class="head"><h2>Recent trades</h2><button class="btn primary" id="new1">+ New trade</button></div><div class="panel" id="recent"></div><p class="footer">Private local journal. No broker connection or trade execution. Back up your records before clearing browser data.</p></section>
-<section id="history" class="hidden"><div class="head"><h2>Trade history</h2><button class="btn primary" id="new2">+ New trade</button></div><div class="filters"><select id="fm"><option>All markets</option><option>Forex</option><option>Crypto</option><option>Stocks</option></select><select id="fr"><option>All results</option><option>Wins</option><option>Losses</option><option>Breakeven</option></select></div><div class="panel" id="list"></div></section></main>
-<div class="modal hidden" id="modal"><div class="panel formpanel"><div class="formhead"><h2 id="title">New trade</h2><button class="btn" id="cancel1">Cancel</button></div><form id="form"><input id="id" type="hidden">
-<div class="section"><div class="fields">
-<div class="field"><label>Account</label><select id="account"><option>Personal (no prop)</option><option>Prop firm</option><option>Demo</option></select></div><div class="field"><label>Market</label><select id="market"><option>Forex</option><option>Crypto</option><option>Stocks</option></select></div><div class="field"><label>Date</label><input id="date" type="date" required></div><div class="field"><label>Time</label><input id="time" type="time"></div><div class="field"><label>Symbol</label><input id="symbol" placeholder="XAUUSD" required></div>
-<div class="field"><label>Direction</label><div class="direction"><button type="button" id="buy" class="sel">Buy</button><button type="button" id="sell">Sell</button></div></div><div class="field"><label>Size (lots)</label><input id="size" type="number" step="any"></div></div></div>
-<div class="section"><div class="sectitle">PRICES</div><div class="fields"><div class="field"><label>Entry</label><input id="entry" type="number" step="any"></div><div class="field"><label>Stop loss</label><input id="sl" type="number" step="any"></div><div class="field"><label>Take profit</label><input id="tp" type="number" step="any"></div><div class="field"><label>Exit</label><input id="exit" type="number" step="any"></div></div></div>
-<div class="section"><div class="sectitle">RESULT</div><div class="fields"><div class="field"><label>Gross P&L ($)</label><input id="gross" type="number" step="any" placeholder="-125.50"></div><div class="field"><label>Fees and commission ($)</label><input id="fees" type="number" step="any" value="0"></div><div class="field"><label>Planned risk ($)</label><input id="risk" type="number" step="any"></div></div><div class="hint" id="calc">Enter the P&L to see net result, R multiple and risk.</div></div>
-<div class="section"><div class="sectitle">CONTEXT</div><div class="fields"><div class="field span2"><label>Setup or strategy</label><input id="setup" placeholder="Breakout retest"></div><div class="field span2"><label>Discipline</label><div class="chips"><button type="button" id="follow" class="chip disc on">Followed my plan</button><button type="button" id="break" class="chip disc">Broke my plan</button></div></div>
-<div class="field span4"><label>Mistakes (if any)</label><div class="chips" id="mistakes"><button type="button" class="chip">FOMO</button><button type="button" class="chip">Revenge trade</button><button type="button" class="chip">Moved stop loss</button><button type="button" class="chip">Closed too early</button><button type="button" class="chip">Oversized</button><button type="button" class="chip">No setup</button><button type="button" class="chip">Broke daily rule</button></div></div><div class="field span4"><label>Notes</label><textarea id="notes" placeholder="Why did you take it? What did you feel? What would you change?"></textarea></div></div></div>
-<div class="section"><div class="sectitle">SCREENSHOTS</div><div class="upload">Drop images here, paste with Ctrl/⌘+V, or pick files.<br><label class="btn" style="display:inline-block;margin-top:10px">Add screenshots<input id="shots" type="file" accept="image/*" multiple></label><div class="small" style="margin-top:7px">Attach multiple chart screenshots.</div></div><div class="previews" id="previews"></div></div>
-<div class="actions"><button class="btn primary" type="submit">Save trade</button><button class="btn" type="button" id="cancel2">Cancel</button><button class="btn danger hidden" type="button" id="del">Delete</button></div></form></div></div><div id="toast" class="toast hidden"></div>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#26334e;--txt:#eef3ff;--muted:#8fa0bd;--green:#21c58e;--red:#ff647c;--blue:#72a7ff;--amber:#f4bd55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020ed;backdrop-filter:blur(12px);z-index:3}
+.brand{font-size:19px;font-weight:800;letter-spacing:.4px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:1100px;margin:auto;padding:14px 14px 90px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}
+.k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}.v{font-size:23px;font-weight:750;margin-top:6px}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:0 0 9px;color:#c9d6ef}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:10px}.tab.active{background:#21365a;color:white;border-color:#35598e}
+button{border:0;border-radius:10px;padding:10px 13px;background:#294b7d;color:white;font-weight:650;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}.buy{background:#087d60}.sell{background:#a72e4b}.secondary{background:#26334e}.warning{background:#78551d}
+input,select,textarea{width:100%;background:#0d1527;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:10px;margin:5px 0 10px;font:inherit}
+label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formgrid>div{min-width:0}
+.progress{height:8px;border-radius:20px;background:#25314a;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+.check{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #25314a}.check input{width:auto;margin:0}
+.trade{padding:10px 0;border-bottom:1px solid var(--line)}.pill{font-size:10px;border-radius:20px;padding:4px 7px;background:#26334e;color:#bcd0f4}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0e1628f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:transparent;color:var(--muted);padding:7px 9px;font-size:11px}nav button.active{color:#fff;background:#21365a}
+.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.notice{border-left:3px solid var(--amber);padding:9px 11px;background:#211d18;border-radius:7px;color:#e8d5ad;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.v{font-size:21px}.formgrid{grid-template-columns:1fr}main{padding:12px 10px 100px}}
+</style></head>
+<body>
+<header><div class="row"><div><div class="brand">MT5 PRO <span class="pill">TRADING JOURNAL</span></div><div class="sub">Independent accounts · Risk guard · Trade journal</div></div><span class="pill" id="connection">LOCAL MODE</span></div></header>
+<main>
+<div class="card">
+ <div class="row"><div><div class="k">Selected account</div><h2 id="accountName" style="margin:4px 0">FundingPips · 2 Step Flex</h2><div class="small">Phase 1 · $5,000 · USD</div></div><select id="accountSelect" style="width:auto;max-width:145px;margin:0" aria-label="Select account"></select></div>
+</div>
+<div class="grid">
+ <div class="card"><div class="k">Balance</div><div class="v" id="balance">$5,000</div><div class="small">Starting reference</div></div>
+ <div class="card"><div class="k">Equity</div><div class="v" id="equity">$5,000</div><div class="small">Manual journal estimate</div></div>
+ <div class="card"><div class="k">Daily P/L</div><div class="v" id="daily">$0</div><div class="small">Current day</div></div>
+ <div class="card"><div class="k">Phase target</div><div class="v green">$500</div><div class="small">10% · $5,500 target</div></div>
+</div>
+<div class="tabs">
+ <button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="trade">New trade</button><button class="tab" data-tab="journal">Journal</button><button class="tab" data-tab="risk">Risk guard</button><button class="tab" data-tab="settings">Settings</button><button class="tab" data-tab="terminal">Live Terminal</button>
+</div>
+<section id="dashboard">
+ <div class="grid">
+  <div class="card"><div class="k">Daily loss cap</div><div class="v">$200</div><div class="small">4% reference limit</div></div>
+  <div class="card"><div class="k">Max loss floor</div><div class="v">$4,400</div><div class="small">12% static floor</div></div>
+  <div class="card"><div class="k">Risk warning</div><div class="v amber">$100</div><div class="small">50% of daily cap</div></div>
+  <div class="card"><div class="k">Trade records</div><div class="v" id="tradeCount">0</div><div class="small">Saved on this device</div></div>
+ </div>
+ <div class="card"><h2>Phase 1 progress</h2><div class="row"><span class="muted">Profit progress</span><b id="profitProgress">$0 / $500</b></div><div class="progress"><span id="profitBar"></span></div><div class="small">Progress is based on trades manually recorded in this app.</div></div>
+ <div class="card"><h2>Pre-trade checklist</h2><div id="dashChecklist"></div><div class="small" id="checkStatus">Complete all required checks before enabling order buttons.</div></div>
+ <div class="card"><h2>Recent trades</h2><div id="recentTrades" class="muted">No trades recorded yet.</div></div>
+ <div class="notice">Important: This version is a local journal/prototype. It does not connect to MT5, read live equity, or send live orders. Risk figures must be checked against your current FundingPips dashboard/rulebook.</div>
+</section>
+<section id="trade" class="hidden">
+ <div class="card"><h2>Pre-trade analysis & checklist</h2><div id="tradeChecklist"></div><div class="small">BUY/SELL buttons remain locked until every required item is checked.</div></div>
+ <div class="card"><h2>Trade details</h2>
+ <div class="formgrid"><div><label>Symbol</label><input id="symbol" placeholder="e.g. EURUSD"></div><div><label>Direction</label><select id="direction"><option>BUY</option><option>SELL</option></select></div><div><label>Lot size</label><input id="lots" type="number" step="0.01" min="0.01" value="0.01"></div><div><label>Entry price</label><input id="entry" type="number" step="any" placeholder="Entry"></div><div><label>Stop loss</label><input id="sl" type="number" step="any" placeholder="SL"></div><div><label>Take profit</label><input id="tp" type="number" step="any" placeholder="TP"></div><div><label>Risk amount ($)</label><input id="riskAmount" type="number" step="0.01" value="25"></div><div><label>Strategy</label><input id="strategy" placeholder="Your setup"></div></div>
+ <label>Pre-market analysis / trade notes</label><textarea id="notes" rows="3" placeholder="Market bias, setup, reason for entry..."></textarea>
+ <label>Entry screenshot</label><input id="entryShot" type="file" accept="image/*">
+ <div class="actions"><button class="buy" id="buyBtn" disabled>BUY (record)</button><button class="sell" id="sellBtn" disabled>SELL (record)</button></div>
+ <div class="small">These buttons record a planned/manual trade only; they do not place orders in MT5.</div></div>
+</section>
+<section id="journal" class="hidden">
+ <div class="card"><div class="row"><h2>Trade journal</h2><button class="secondary" id="exportBtn">Export CSV</button></div><div id="allTrades" class="muted">No trades yet.</div></div>
+</section>
+<section id="risk" class="hidden">
+ <div class="card"><h2>Risk guard · FundingPips 2 Step Flex</h2><div class="grid">
+ <div><div class="k">Daily loss limit</div><div class="v">$200</div></div><div><div class="k">Daily warning</div><div class="v amber">$100</div></div><div><div class="k">New-entry caution</div><div class="v amber">$150</div></div><div><div class="k">Max loss floor</div><div class="v red">$4,400</div></div></div>
+ <p class="small">Illustrative configured thresholds from the requested $5,000 account settings. Verify exact current limits, daily reset timezone, and equity calculation in your FundingPips dashboard. This local version cannot enforce limits on MT5.</p></div>
+ <div class="card"><h2>Risk monitor</h2><div class="row"><span>Recorded daily loss</span><b id="riskDaily">$0 / $200</b></div><div class="progress"><span id="riskBar"></span></div><div class="notice">This is a journal-side warning only. Open positions, floating losses and broker-side equity are not monitored in this version.</div></div>
+</section>
+<section id="terminal" class="hidden">
+ <div class="card"><div class="row"><div><h2>MT5 Connection</h2><div class="small">Bridge status · Account synchronization</div></div><span class="pill" id="mt5Status">NOT CONNECTED</span></div>
+  <div class="notice" style="margin-top:10px">Android-only preview: no MT5 server or Windows bridge is connected. Values below are placeholders, not broker data. Live trading is disabled.</div>
+  <div class="formgrid" style="margin-top:12px"><div><label>Broker / Server</label><input id="brokerServer" placeholder="e.g. FundingPips server" disabled></div><div><label>MT5 Account</label><input id="mt5Login" placeholder="Account login" inputmode="numeric" disabled></div></div>
+  <div class="actions"><button class="secondary" disabled>Connect MT5 (bridge required)</button><button class="secondary" id="terminalInfo">Connection requirements</button></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="k">Live balance</div><div class="v" id="liveBalance">—</div><div class="small">Awaiting MT5 connection</div></div>
+  <div class="card"><div class="k">Live equity</div><div class="v" id="liveEquity">—</div><div class="small">Broker-synchronized</div></div>
+  <div class="card"><div class="k">Floating P/L</div><div class="v" id="floatingPL">—</div><div class="small">Open positions</div></div>
+  <div class="card"><div class="k">Margin level</div><div class="v" id="marginLevel">—</div><div class="small">MT5 account metrics</div></div>
+ </div>
+ <div class="card"><div class="row"><h2>Market watch</h2><span class="pill">SAMPLE UI · NOT LIVE</span></div>
+  <div class="trade row"><b>EURUSD</b><span>1.08500</span><span class="green">+0.12%</span></div><div class="trade row"><b>GBPUSD</b><span>1.27100</span><span class="red">−0.08%</span></div><div class="trade row"><b>USDJPY</b><span>149.500</span><span class="green">+0.21%</span></div><div class="trade row"><b>XAUUSD</b><span>2,650.00</span><span class="green">+0.34%</span></div>
+ </div>
+ <div class="card"><div class="row"><h2>Price chart</h2><select id="chartSymbol" style="width:auto;margin:0"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>XAUUSD</option></select></div>
+  <svg viewBox="0 0 600 190" role="img" aria-label="Illustrative sample price chart" style="width:100%;height:auto;background:#0d1527;border-radius:10px;margin-top:8px"><g stroke="#26334e" stroke-width="1"><path d="M0 40H600M0 85H600M0 130H600M0 175H600"/></g><path d="M0 140 L35 128 L70 136 L105 100 L140 112 L175 88 L210 105 L245 72 L280 84 L315 62 L350 79 L385 48 L420 66 L455 53 L490 70 L525 35 L560 47 L600 24" fill="none" stroke="#21c58e" stroke-width="3"/><text x="12" y="20" fill="#8fa0bd" font-size="11">Illustrative chart · waiting for price feed</text></svg>
+ </div>
+ <div class="card"><div class="row"><h2>Open positions</h2><span class="pill">0 SYNCED</span></div><div class="muted small">No positions available — connect an MT5 bridge to synchronize trades.</div></div>
+ <div class="card"><h2>Order management</h2><div class="notice">Order controls are intentionally locked until a secure MT5 bridge is connected and authenticated.</div>
+  <div class="formgrid" style="margin-top:10px"><div><label>Symbol</label><select disabled><option>EURUSD</option><option>GBPUSD</option><option>XAUUSD</option></select></div><div><label>Order type</label><select disabled><option>Market</option><option>Limit</option><option>Stop</option></select></div><div><label>Volume (lots)</label><input type="number" value="0.01" disabled></div><div><label>Stop loss</label><input placeholder="Price" disabled></div><div><label>Take profit</label><input placeholder="Price" disabled></div></div>
+  <div class="actions"><button class="buy" disabled>BUY · LOCKED</button><button class="sell" disabled>SELL · LOCKED</button></div>
+ </div>
+ </section>
+<section id="settings" class="hidden">
+ <div class="card"><h2>Accounts</h2><label>Account display name</label><input id="newAccountName" placeholder="e.g. FundingPips Account 2"><label>Starting balance (USD)</label><input id="newAccountBalance" type="number" value="5000"><button id="addAccount">Add independent account</button><p class="small">Each account has a separate local journal. No copier is enabled.</p></div>
+ <div class="card"><h2>Checklist rules</h2><div id="settingsChecklist"></div><label>Add checklist item</label><input id="newCheck" placeholder="e.g. News checked"><button class="secondary" id="addCheck">Add rule</button></div>
+ <div class="card"><h2>Data</h2><button class="secondary" id="backupBtn">Download backup JSON</button> <button class="secondary" id="clearBtn">Clear this device data</button><p class="small">Data is stored in this browser on this device. Export backups regularly.</p></div>
+</section>
+</main>
+<nav><button class="active" data-tab="dashboard">Home</button><button data-tab="trade">Trade</button><button data-tab="journal">Journal</button><button data-tab="risk">Risk</button><button data-tab="settings">Settings</button><button data-tab="terminal">Live</button></nav>
 <script>
-const $=x=>document.getElementById(x);let rows=[],dir="Buy",disc="Followed my plan",errs=[],pics=[];
-const openDB=()=>new Promise((ok,no)=>{let r=indexedDB.open("EdgeJournal",1);r.onupgradeneeded=()=>r.result.createObjectStore("trades",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-async function all(){let d=await openDB();return new Promise((ok,no)=>{let r=d.transaction("trades").objectStore("trades").getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
-async function put(t){let d=await openDB();return new Promise((ok,no)=>{let r=d.transaction("trades","readwrite").objectStore("trades").put(t);r.onsuccess=ok;r.onerror=()=>no(r.error)})}
-async function del(id){let d=await openDB();return new Promise(ok=>{let r=d.transaction("trades","readwrite").objectStore("trades").delete(id);r.onsuccess=ok})}
-const val=id=>Number($(id).value)||0,net=t=>(+t.gross||0)-(+t.fees||0),money=n=>(n<0?"-$":"$")+Math.abs(n).toFixed(2);
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function item(t){let p=net(t);return `<div class="trade"><div><strong>${esc(t.symbol)} <span class="small">· ${t.dir}</span></strong><small>${esc(t.date)} ${esc(t.time||"")} · ${esc(t.account)} · ${esc(t.setup||"")}</small>${t.pics?.length?`<div class="thumbs">${t.pics.map(x=>`<img src="${x}">`).join("")}</div>`:""}</div><div style="text-align:right;white-space:nowrap"><strong class="${p>0?'positive':p<0?'negative':''}">${p>0?"+":""}${money(p)}</strong><button class="btn" style="padding:6px 9px;font-size:11px;margin-top:5px" onclick="edit('${t.id}')">View / edit</button></div></div>`}
-function filter(){let m=$("fm").value,r=$("fr").value,a=rows.filter(t=>(m==="All markets"||t.market===m)&&(r==="All results"||(r==="Wins"?net(t)>0:r==="Losses"?net(t)<0:net(t)===0))).sort((a,b)=>b.date.localeCompare(a.date));$("list").innerHTML=a.length?a.map(item).join(""):'<div class="empty">No matching trades.</div>'}
-function render(){let n=rows.reduce((s,t)=>s+net(t),0),w=rows.filter(t=>net(t)>0),l=rows.filter(t=>net(t)<0),gp=w.reduce((s,t)=>s+net(t),0),gl=-l.reduce((s,t)=>s+net(t),0);$("net").textContent=(n>0?"+":"")+money(n);$("net").className=n>0?"positive":n<0?"negative":"";$("win").textContent=(rows.length?w.length/rows.length*100:0).toFixed(1)+"%";$("count").textContent=rows.length;$("pf").textContent=gl?(gp/gl).toFixed(2):gp?"∞":"—";let a=[...rows].sort((x,y)=>y.date.localeCompare(x.date));$("recent").innerHTML=a.length?a.slice(0,5).map(item).join(""):'<div class="empty">No trades yet. Tap New trade to start.</div>';filter()}
-function notify(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2000)}
-function setDir(x){dir=x;$("buy").classList.toggle("sel",x==="Buy");$("sell").classList.toggle("sel",x==="Sell")}
-$("buy").onclick=()=>setDir("Buy");$("sell").onclick=()=>setDir("Sell");
-function setDisc(x){disc=x;$("follow").classList.toggle("on",x==="Followed my plan");$("break").classList.toggle("on",x==="Broke my plan")}
-$("follow").onclick=()=>setDisc("Followed my plan");$("break").onclick=()=>setDisc("Broke my plan");
-$("mistakes").querySelectorAll("button").forEach(b=>b.onclick=()=>{b.classList.toggle("on");errs=[...$("mistakes").querySelectorAll(".on")].map(x=>x.textContent)});
-function calc(){if($("gross").value===""){$("calc").textContent="Enter the P&L to see net result, R multiple and risk.";return}let n=val("gross")-val("fees"),r=val("risk")>0?n/val("risk"):null;$("calc").innerHTML=`Net result: <b class="${n>=0?'positive':'negative'}">${money(n)}</b> &nbsp; · &nbsp; R multiple: <b>${r===null?"—":r.toFixed(2)+"R"}</b>`}
-["gross","fees","risk"].forEach(x=>$(x).oninput=calc);
-async function addFiles(fs){for(let f of fs){if(!f.type.startsWith("image/"))continue;let src=await new Promise(ok=>{let r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(f)}),im=new Image();await new Promise(ok=>{im.onload=ok;im.src=src});let k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);pics.push(c.toDataURL("image/jpeg",.8))}showPics()}
-function showPics(){$("previews").innerHTML=pics.map((p,i)=>`<div class="preview"><img src="${p}"><button type="button" onclick="removePic(${i})">×</button></div>`).join("")}
-function removePic(i){pics.splice(i,1);showPics()}
-$("shots").onchange=e=>addFiles([...e.target.files]);$("modal").addEventListener("paste",e=>{let f=[...e.clipboardData.items].filter(x=>x.type.startsWith("image/")).map(x=>x.getAsFile());if(f.length)addFiles(f)});
-function form(t){$("form").reset();$("id").value=t?.id||"";setDir(t?.dir||"Buy");setDisc(t?.disc||"Followed my plan");errs=t?.errs||[];$("mistakes").querySelectorAll("button").forEach(b=>b.classList.toggle("on",errs.includes(b.textContent)));pics=[...(t?.pics||[])];showPics();$("title").textContent=t?"Edit trade":"New trade";$("del").classList.toggle("hidden",!t);$("date").value=t?.date||new Date().toISOString().slice(0,10);$("time").value=t?.time||new Date().toTimeString().slice(0,5);$("account").value=t?.account||"Personal (no prop)";$("market").value=t?.market||"Forex";$("symbol").value=t?.symbol||"";["size","entry","sl","tp","exit","gross","fees","risk","setup","notes"].forEach(k=>$(k).value=t?.[k]??(k==="fees"?"0":""));calc();$("modal").classList.remove("hidden")}
-function edit(id){let t=rows.find(x=>x.id===id);if(t)form(t)}
-$("new1").onclick=$("new2").onclick=()=>form(null);$("cancel1").onclick=$("cancel2").onclick=()=>$("modal").classList.add("hidden");
-$("form").onsubmit=async e=>{e.preventDefault();let t={id:$("id").value||crypto.randomUUID(),dir,disc,errs:[...errs],pics:[...pics]};["date","time","account","market","symbol","size","entry","sl","tp","exit","gross","fees","risk","setup","notes"].forEach(k=>t[k]=$(k).value);try{await put(t);rows=await all();$("modal").classList.add("hidden");render();notify("Trade saved on this device")}catch(e){alert("Storage full. Try smaller/fewer screenshots.")}};
-$("del").onclick=async()=>{if(confirm("Delete this trade?")){await del($("id").value);rows=await all();$("modal").classList.add("hidden");render();notify("Trade deleted")}};
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));$("dash").classList.toggle("hidden",b.dataset.view!=="dash");$("history").classList.toggle("hidden",b.dataset.view!=="history")});
-$("fm").onchange=$("fr").onchange=filter;(async()=>{rows=await all();render()})();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+const KEY='mt5pro_local_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{accounts:[{id:'a1',name:'FundingPips · 2 Step Flex',balance:5000,phase:'Phase 1'}],selected:'a1',checks:['Higher-timeframe bias confirmed','Entry setup is valid','Stop loss is set','Risk is within plan','News/event risk checked'],trades:[]};
+let checked=new Set();
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function acct(){return db.accounts.find(a=>a.id===db.selected)||db.accounts[0]}
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toFixed(2)}
+function render(){
+ $('accountSelect').innerHTML=db.accounts.map(a=>`<option value="${a.id}" ${a.id===db.selected?'selected':''}>${a.name}</option>`).join('');
+ $('accountName').textContent=acct().name;
+ const ts=db.trades.filter(t=>t.account===db.selected), pnl=ts.reduce((s,t)=>s+(Number(t.pnl)||0),0);
+ $('balance').textContent=money(acct().balance+pnl);$('equity').textContent=money(acct().balance+pnl);$('daily').textContent=money(ts.filter(t=>t.date===new Date().toLocaleDateString()).reduce((s,t)=>s+(Number(t.pnl)||0),0));
+ $('tradeCount').textContent=ts.length;$('profitProgress').textContent=money(Math.max(0,pnl))+' / $500';$('profitBar').style.width=Math.min(100,Math.max(0,pnl/500*100))+'%';
+ const dailyLoss=Math.max(0,-Number($('daily').textContent.replace(/[$,]/g,'')));$('riskDaily').textContent=money(dailyLoss)+' / $200';$('riskBar').style.width=Math.min(100,dailyLoss/200*100)+'%';
+ const checks=db.checks.map((c,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${checked.has(i)?'checked':''}> ${c}</label>`).join('');
+ $('dashChecklist').innerHTML=checks;$('tradeChecklist').innerHTML=checks;
+ $('settingsChecklist').innerHTML=db.checks.map((c,i)=>`<div class="row trade"><span>${c}</span><button class="secondary" data-remove="${i}">Remove</button></div>`).join('');
+ const html=t=>`<div class="trade"><div class="row"><b>${t.direction} ${t.symbol}</b><b class="${t.pnl>=0?'green':'red'}">${money(Number(t.pnl)||0)}</b></div><div class="small">${t.date} · ${t.lots} lots · Entry ${t.entry||'—'} · SL ${t.sl||'—'} · TP ${t.tp||'—'}</div><div class="small">${t.strategy||''} ${t.notes||''}</div>${t.image?'<span class="pill">Entry screenshot saved</span>':''}<div class="actions"><button class="secondary" data-close="${t.id}">Add exit / P&L</button><button class="secondary" data-delete="${t.id}">Delete</button></div></div>`;
+ $('recentTrades').innerHTML=ts.length?ts.slice(-3).reverse().map(html).join(''):'No trades recorded yet.';
+ $('allTrades').innerHTML=ts.length?ts.slice().reverse().map(html).join(''):'No trades yet.';
+ const ok=checked.size===db.checks.length&&db.checks.length>0;$('buyBtn').disabled=!ok;$('sellBtn').disabled=!ok;$('checkStatus').textContent=ok?'Checklist complete. Manual record buttons enabled.':'Complete all checklist items to unlock record buttons.';
+}
+document.addEventListener('click',e=>{
+ const tab=e.target.dataset.tab;if(tab){document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['dashboard','trade','journal','risk','settings','terminal'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));}
+ if(e.target.dataset.remove!==undefined){db.checks.splice(+e.target.dataset.remove,1);checked.clear();save()}
+ if(e.target.dataset.delete){db.trades=db.trades.filter(t=>t.id!==e.target.dataset.delete);save()}
+ if(e.target.dataset.close){const t=db.trades.find(x=>x.id===e.target.dataset.close);const p=prompt('Enter realized P/L in USD (e.g. 35 or -20):');if(p!==null&&p.trim()!==''&&!isNaN(Number(p))){t.pnl=Number(p);t.closed=true;save()}}
+});
+document.addEventListener('change',e=>{
+ if(e.target.dataset.check!==undefined){const i=+e.target.dataset.check;e.target.checked?checked.add(i):checked.delete(i);render()}
+ if(e.target.id==='accountSelect'){db.selected=e.target.value;checked.clear();save()}
+});
+function record(dir){if(checked.size!==db.checks.length)return;const f=$('entryShot').files[0];const add=image=>{db.trades.push({id:crypto.randomUUID(),account:db.selected,direction:dir,symbol:$('symbol').value||'UNKNOWN',lots:$('lots').value,entry:$('entry').value,sl:$('sl').value,tp:$('tp').value,risk:$('riskAmount').value,strategy:$('strategy').value,notes:$('notes').value,date:new Date().toLocaleDateString(),pnl:0,image,closed:false});save();alert('Trade saved to local journal. No MT5 order was sent.');['symbol','entry','sl','tp','strategy','notes'].forEach(id=>$(id).value='');$('entryShot').value='';checked.clear();render()};if(f){const r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(f)}else add('')}
+$('buyBtn').onclick=()=>record('BUY');$('sellBtn').onclick=()=>record('SELL');
+$('addAccount').onclick=()=>{const n=$('newAccountName').value.trim(),b=Number($('newAccountBalance').value);if(!n||b<=0)return alert('Enter account name and valid balance');const id=crypto.randomUUID();db.accounts.push({id,name:n,balance:b,phase:'Not set'});db.selected=id;$('newAccountName').value='';save()};
+$('addCheck').onclick=()=>{const v=$('newCheck').value.trim();if(v){db.checks.push(v);$('newCheck').value='';checked.clear();save()}};
+$('backupBtn').onclick=()=>download('mt5-pro-backup.json',JSON.stringify(db,null,2),'application/json');
+$('exportBtn').onclick=()=>{const rows=[['Date','Account','Direction','Symbol','Lots','Entry','SL','TP','P/L','Strategy','Notes'],...db.trades.filter(t=>t.account===db.selected).map(t=>[t.date,acct().name,t.direction,t.symbol,t.lots,t.entry,t.sl,t.tp,t.pnl,t.strategy,t.notes])];download('mt5-pro-journal.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv')};
+$('clearBtn').onclick=()=>{if(confirm('Delete all local MT5 PRO data from this browser?')){localStorage.removeItem(KEY);location.reload()}};
+function download(n,c,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type}));a.download=n;a.click();URL.revokeObjectURL(a.href)}
+$('terminalInfo').onclick=()=>alert('Real MT5 access requires a Windows MT5 terminal, an authenticated bridge service, a secure HTTPS server, and protected credentials. This Android app currently remains a local journal. Never enter your MT5 password into an untrusted page.');
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
